@@ -1,0 +1,35 @@
+# Pacemaker Dashboard Configuration
+# This is the default configuration file for the pacemaker-dashboard TUI application.
+
+[data_source]
+# Path to the crm_mon binary
+# Default: "crm_mon" (uses PATH)
+crm_mon_path = "crm_mon"
+
+# Whether to use sudo when running crm_mon
+# Set to true if the user doesn't have direct access to cluster information
+use_sudo = true
+
+# Timeout for crm_mon execution in milliseconds
+timeout_ms = 5000
+
+# Arguments to pass to crm_mon
+# Default arguments produce XML output with all resources
+crm_mon_args = ["--output-as=xml", "--inactive", "--one-shot"]
+
+[ui]
+# Refresh interval in seconds
+refresh_interval = 2
+
+# Maximum number of events to keep in history
+max_events = 100
+
+# Whether to show the help overlay on startup
+show_help_on_start = false
+
+[logging]
+# Log level: trace, debug, info, warn, error
+level = "info"
+
+# Log file path (optional, logs to stderr if not set)
+file = "/var/log/pacemaker-dashboard.log"

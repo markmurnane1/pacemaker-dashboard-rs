@@ -1,0 +1,246 @@
+:root {
+    --color-bg: #1a1a2e;
+    --color-panel: #16213e;
+    --color-border: #0f3460;
+    --color-text: #eee;
+    --color-ok: #00d26a;
+    --color-warning: #ffcc00;
+    --color-error: #ff4444;
+    --color-dc: #00bcd4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+}
+
+header {
+    background: var(--color-panel);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+header h1 {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-error);
+    transition: background 0.3s;
+}
+
+.status-indicator.connected {
+    background: var(--color-ok);
+}
+
+main {
+    padding: 1rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+}
+
+.panel {
+    background: var(--color-panel);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.panel.full-width {
+    grid-column: 1 / -1;
+}
+
+.panel h2 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Overview stats */
+.stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 120px;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Node cards */
+.card-grid {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.node-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    padding: 1rem;
+    border-left: 4px solid #666;
+}
+
+.node-card.online {
+    border-left-color: var(--color-ok);
+}
+
+.node-card.offline {
+    border-left-color: var(--color-error);
+}
+
+.node-card.standby {
+    border-left-color: var(--color-warning);
+}
+
+.node-card.maintenance {
+    border-left-color: #6470e0;
+}
+
+.node-card.unclean {
+    border-left-color: #ff6600;
+}
+
+.node-card.is-dc {
+    background: rgba(0, 188, 212, 0.1);
+}
+
+.node-name {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.node-status {
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+.node-resources {
+    font-size: 0.8rem;
+    color: #777;
+    margin-top: 0.25rem;
+}
+
+/* Resources table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+th {
+    color: #888;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+tr.failed {
+    background: rgba(255, 68, 68, 0.15);
+}
+
+tr.started {
+    background: rgba(0, 210, 106, 0.05);
+}
+
+tr.stopped {
+    color: #888;
+}
+
+/* Events */
+#events-list {
+    list-style: none;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#events-list li {
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.85rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+}
+
+#events-list li.no-events {
+    color: #666;
+    justify-content: center;
+    border: none;
+}
+
+.event-time {
+    color: #666;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.event-severity {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.event-severity.info {
+    background: rgba(100, 150, 200, 0.2);
+    color: #8ab4f8;
+}
+
+.event-severity.warning {
+    background: rgba(200, 200, 0, 0.2);
+    color: var(--color-warning);
+}
+
+.event-severity.error {
+    background: rgba(200, 50, 50, 0.2);
+    color: var(--color-error);
+}
+
+.event-severity.critical {
+    background: rgba(255, 0, 0, 0.3);
+    color: #ff6666;
+}
+
+.event-message {
+    flex: 1;
+}
+
+.status-ok { color: var(--color-ok); }
+.status-error { color: var(--color-error); }
+.status-warning { color: var(--color-warning); }

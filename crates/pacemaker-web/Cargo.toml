@@ -1,0 +1,22 @@
+[package]
+name = "pacemaker-web"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "pacemaker-dashboard-web"
+path = "src/main.rs"
+
+[dependencies]
+pacemaker-core = { workspace = true }
+pacemaker-data = { workspace = true }
+tokio = { workspace = true }
+axum = { workspace = true }
+tower-http = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+futures = { workspace = true }

@@ -1,0 +1,18 @@
+[package]
+name = "pacemaker-data"
+description = "Data acquisition layer for Pacemaker cluster monitoring"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+pacemaker-core = { workspace = true }
+tokio = { workspace = true }
+quick-xml = { workspace = true }
+serde = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }

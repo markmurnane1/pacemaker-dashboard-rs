@@ -1,0 +1,23 @@
+[package]
+name = "pacemaker-tui"
+description = "Terminal UI for Pacemaker cluster monitoring"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "pacemaker-dashboard"
+path = "src/main.rs"
+
+[dependencies]
+pacemaker-core = { workspace = true }
+pacemaker-data = { workspace = true }
+tokio = { workspace = true }
+ratatui = { workspace = true }
+crossterm = { workspace = true }
+chrono = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

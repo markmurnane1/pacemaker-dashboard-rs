@@ -1,0 +1,14 @@
+[package]
+name = "pacemaker-core"
+description = "Core domain types and traits for Pacemaker cluster monitoring"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+serde_json = { workspace = true }

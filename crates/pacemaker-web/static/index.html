@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacemaker Cluster Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Pacemaker Cluster Dashboard</h1>
+        <div id="connection-status" class="status-indicator" title="WebSocket disconnected"></div>
+    </header>
+
+    <main>
+        <section id="cluster-overview" class="panel full-width">
+            <h2>Cluster Overview</h2>
+            <div class="stats-grid">
+                <div class="stat">
+                    <span class="stat-label">Cluster</span>
+                    <span class="stat-value" id="cluster-name">--</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Quorum</span>
+                    <span class="stat-value" id="quorum-status">--</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">DC Node</span>
+                    <span class="stat-value" id="dc-node">--</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Stack</span>
+                    <span class="stat-value" id="cluster-stack">--</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Nodes</span>
+                    <span class="stat-value" id="nodes-summary">--</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Resources</span>
+                    <span class="stat-value" id="resources-summary">--</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Last Updated</span>
+                    <span class="stat-value" id="last-updated">--</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="nodes-panel" class="panel">
+            <h2>Nodes</h2>
+            <div id="nodes-grid" class="card-grid"></div>
+        </section>
+
+        <section id="resources-panel" class="panel">
+            <h2>Resources</h2>
+            <table id="resources-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Status</th>
+                        <th>Running On</th>
+                        <th>Class</th>
+                        <th>Failed</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section id="events-panel" class="panel full-width">
+            <h2>Events</h2>
+            <ul id="events-list">
+                <li class="no-events">No events yet</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>

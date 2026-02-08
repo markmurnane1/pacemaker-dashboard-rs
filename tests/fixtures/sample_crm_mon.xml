@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<crm_mon version="2.1.5">
+    <summary>
+        <stack type="corosync"/>
+        <current_dc present="true" version="2.1.5-1" name="node1" id="1" with_quorum="true"/>
+        <last_update time="Thu Jan 30 10:00:00 2026"/>
+        <last_change time="Thu Jan 30 09:00:00 2026" user="root" client="cibadmin" origin="node1"/>
+        <nodes_configured number="3"/>
+        <resources_configured number="5" disabled="0" blocked="0"/>
+        <cluster_options stonith-enabled="true" symmetric-cluster="true" no-quorum-policy="stop" cluster-name="production-cluster" have-quorum="true"/>
+    </summary>
+    <nodes>
+        <node name="node1" id="1" online="true" standby="false" standby_onfail="false" maintenance="false" pending="false" unclean="false" shutdown="false" expected_up="true" is_dc="true" resources_running="2" type="member"/>
+        <node name="node2" id="2" online="true" standby="false" standby_onfail="false" maintenance="false" pending="false" unclean="false" shutdown="false" expected_up="true" is_dc="false" resources_running="2" type="member"/>
+        <node name="node3" id="3" online="true" standby="false" standby_onfail="false" maintenance="false" pending="false" unclean="false" shutdown="false" expected_up="true" is_dc="false" resources_running="1" type="member"/>
+    </nodes>
+    <resources>
+        <resource id="virtual-ip" resource_agent="ocf:heartbeat:IPaddr2" role="Started" active="true" orphaned="false" managed="true" failed="false" failure_ignored="false" nodes_running_on="1">
+            <node name="node1" id="1" cached="false"/>
+        </resource>
+        <resource id="webserver" resource_agent="systemd:nginx" role="Started" active="true" orphaned="false" managed="true" failed="false" failure_ignored="false" nodes_running_on="1">
+            <node name="node1" id="1" cached="false"/>
+        </resource>
+        <resource id="database" resource_agent="ocf:heartbeat:pgsql" role="Started" active="true" orphaned="false" managed="true" failed="false" failure_ignored="false" nodes_running_on="1">
+            <node name="node2" id="2" cached="false"/>
+        </resource>
+        <resource id="cache-server" resource_agent="systemd:redis" role="Started" active="true" orphaned="false" managed="true" failed="false" failure_ignored="false" nodes_running_on="1">
+            <node name="node2" id="2" cached="false"/>
+        </resource>
+        <resource id="monitoring" resource_agent="systemd:prometheus" role="Started" active="true" orphaned="false" managed="true" failed="false" failure_ignored="false" nodes_running_on="1">
+            <node name="node3" id="3" cached="false"/>
+        </resource>
+    </resources>
+    <node_attributes>
+        <node name="node1">
+            <attribute name="standby" value="off"/>
+            <attribute name="maintenance" value="off"/>
+        </node>
+        <node name="node2">
+            <attribute name="standby" value="off"/>
+            <attribute name="maintenance" value="off"/>
+        </node>
+        <node name="node3">
+            <attribute name="standby" value="off"/>
+            <attribute name="maintenance" value="off"/>
+        </node>
+    </node_attributes>
+    <failures/>
+</crm_mon>
